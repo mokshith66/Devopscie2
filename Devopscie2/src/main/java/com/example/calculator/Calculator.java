@@ -23,4 +23,16 @@ public class Calculator {
         }
         return (double) first / second;
     }
+    public void qualityIssuesDemo() {
+
+        int unusedVariable = 100;
+
+        if (true) {
+            System.out.println("SonarQube issue demonstration");
+        }
+
+        String message = "Hello";
+        message = "Hello";
+    }
 }
+
