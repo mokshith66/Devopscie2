@@ -1,28 +1,30 @@
 package com.example.calculator;
 
-/**
- * Provides basic arithmetic operations.
- */
 public class Calculator {
 
-    public int add(int first, int second) {
-        return first + second;
+    // Code Smell 1: Unused private field (java:S1068)
+    private int unusedVariable = 100;
+
+    public int add(int a, int b) {
+        return a + b;
     }
 
-    public int subtract(int first, int second) {
-        return first - second;
+    public int subtract(int a, int b) {
+        return a - b;
     }
 
-    public int multiply(int first, int second) {
-        return first * second;
+    public int multiply(int a, int b) {
+        return a * b;
     }
 
-    public double divide(int first, int second) {
-        if (second == 0) {
-            throw new IllegalArgumentException("Cannot divide by zero");
+    public double divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("Division by zero is not allowed");
         }
-        return (double) first / second;
+        return (double) a / b;
     }
-  
-}
 
+    // Code Smell 2: Empty method block (java:S1186)
+    public void unusedHelper() {
+    }
+}
