@@ -3,8 +3,8 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK17'
-        maven 'Maven'
+        jdk 'JDK 25'
+        maven 'Maven-3.10'
     }
 
     stages {
@@ -12,7 +12,6 @@ pipeline {
         stage('SCM Synchronization') {
             steps {
                 echo 'Fetching source code from GitHub'
-
                 checkout scm
             }
         }
@@ -20,7 +19,6 @@ pipeline {
         stage('Static Verification') {
             steps {
                 echo 'Validating Maven project'
-
                 bat 'mvn -f Devopscie2/pom.xml validate'
             }
         }
@@ -44,7 +42,6 @@ pipeline {
                 echo 'Starting SonarQube analysis'
 
                 withSonarQubeEnv('SonarQube-Local') {
-
                     bat 'mvn -f Devopscie2/pom.xml sonar:sonar -Dsonar.projectKey=Devopscie2'
                 }
             }
